@@ -6,6 +6,7 @@
   "unity": "6000.3",
   "author": { "name": "Dániel Füzesi", "url": "https://github.com/DanielFuzesi" },
   "license": "MIT",
+  "documentationUrl": "https://github.com/DanielFuzesi/terrain-worldgen#readme",
   "keywords": [ "terrain", "worldgen", "biomes", "noise", "erosion", "procedural", "compute", "urp" ],
   "dependencies": {
     "com.unity.burst": "1.8.27",
