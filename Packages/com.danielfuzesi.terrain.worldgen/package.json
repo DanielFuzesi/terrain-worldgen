@@ -18,6 +18,11 @@
       "displayName": "Floating Patch",
       "description": "A square terrain patch generated from the climate, landform and biome settings, coloured by biome, with a slow orbiting camera. Needs no other terrain package.",
       "path": "Samples~/FloatingPatch"
+    },
+    {
+      "displayName": "Quadtree Bridge",
+      "description": "Endless terrain from the worldgen height kernel through the quadtree package. Requires com.danielfuzesi.terrain.quadtree.",
+      "path": "Samples~/QuadtreeBridge"
     }
   ]
 }
