@@ -79,6 +79,15 @@ namespace DanielFuzesi.Terrain.Worldgen.Tests
         }
 
         [Test]
+        public void GeneratedFolderRejectsMissingSettings()
+        {
+            Assert.Throws<ArgumentNullException>(() => TerrainNoiseWriter.GetGeneratedFolder(null));
+            NoiseSettingsData clone = UnityEngine.Object.Instantiate(WorldgenTestAssets.LoadFixture());
+            UnityEngine.Object.DestroyImmediate(clone);
+            Assert.Throws<ArgumentNullException>(() => TerrainNoiseWriter.GetGeneratedFolder(clone));
+        }
+
+        [Test]
         public void StaleFilesAreReported()
         {
             NoiseSettingsData clone = UnityEngine.Object.Instantiate(WorldgenTestAssets.LoadFixture());

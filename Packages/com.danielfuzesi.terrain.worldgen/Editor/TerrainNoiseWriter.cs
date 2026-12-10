@@ -168,8 +168,10 @@ namespace DanielFuzesi.Terrain.Worldgen.Editor
 
         // The asset's generated folder as a project path: a value starting with "Assets/" is used as it is, any other
         // value is relative to the folder that holds the asset, and an empty value means "Generated".
+        // Throws for a missing or unloaded asset.
         public static string GetGeneratedFolder(NoiseSettingsData data)
         {
+            if (data == null) throw new ArgumentNullException(nameof(data), "No noise settings asset. If it was loaded before a scene was opened, opening the scene unloaded it: open the scene first, then load the asset.");
             string folder = NormalizeFolder(data.generatedFolder);
             if (folder.Length == 0) folder = DefaultGeneratedFolder;
             if (folder.StartsWith("Assets/", StringComparison.Ordinal)) return folder;
