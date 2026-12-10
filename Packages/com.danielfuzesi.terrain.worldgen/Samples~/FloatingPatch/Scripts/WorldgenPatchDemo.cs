@@ -5,8 +5,8 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
 {
     /// <summary>
     /// A square terrain patch generated on the GPU from the generated TerrainNoiseSampling.compute (kernel SampleTerrain),
-    /// coloured by biome and hillshade, with side walls so it reads as a floating slab. Regenerates when the seed, size or
-    /// resolution changes, or when the Terrain Noise Editor asks after Generate.
+    /// coloured by biome, with side walls so it reads as a floating slab. The mesh carries the generated normals for
+    /// lighting. Regenerates when the seed, size or resolution changes, or when the Terrain Noise Editor asks after Generate.
     /// </summary>
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
     public sealed class WorldgenPatchDemo : MonoBehaviour, IWorldgenHost
@@ -24,8 +24,6 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
         [SerializeField] private Color desertColour = new Color32(238, 216, 170, 255);
         [SerializeField] private Color sideColour = new Color32(204, 209, 214, 255);
 
-        private static readonly Vector3 LightDirection = new Vector3(-0.45f, 0.80f, -0.40f).normalized;
-
         private bool regenerate = true;
         private int requestedSeed, requestedResolution, request;
         private float requestedSize;
@@ -37,6 +35,9 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
         private Mesh mesh;
 
         public bool IsReady { get; private set; }
+        public int SeedRoot => seedRoot;
+        public float PatchSize => patchSize;
+        public int Resolution => resolution;
 
         public float MaxTerrainHeight => maxTerrainHeight;
         public float FinestTexel => patchSize / (resolution - 1);
@@ -57,7 +58,9 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
         {
             if (samplingCompute == null || !SystemInfo.supportsComputeShaders)
             {
+                // Log once and stop: Update would otherwise retry, and log, every frame.
                 Debug.LogError("The floating patch needs the generated TerrainNoiseSampling.compute and compute shader support.", this);
+                enabled = false;
                 return;
             }
 
@@ -132,6 +135,7 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
             int side = 4 * 2 * n;
             var vertices = new Vector3[top + side];
             var colours = new Color[top + side];
+            var normals = new Vector3[top + side];
             var triangles = new int[(n - 1) * (n - 1) * 6 + 4 * (n - 1) * 6];
 
             float minHeight = float.PositiveInfinity;
@@ -143,12 +147,10 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
                 minHeight = Mathf.Min(minHeight, height);
                 vertices[i] = new Vector3(-size * 0.5f + x * step, height, -size * 0.5f + z * step);
                 // Weights are in biome-ID order: Mountain 0, Plains 1, Desert 2.
-                Color biome = mountainColour * weights[i * 3] + plainsColour * weights[i * 3 + 1] + desertColour * weights[i * 3 + 2];
-                var normal = new Vector3(t.x, Mathf.Sqrt(Mathf.Max(0f, 1f - t.x * t.x - t.y * t.y)), t.y);
-                float shade = Mathf.Lerp(0.62f, 1.04f, Mathf.Clamp01(Vector3.Dot(normal, LightDirection)));
-                Color c = biome * shade;
+                Color c = mountainColour * weights[i * 3] + plainsColour * weights[i * 3 + 1] + desertColour * weights[i * 3 + 2];
                 c.a = 1f;
                 colours[i] = c.linear;
+                normals[i] = new Vector3(t.x, Mathf.Sqrt(Mathf.Max(0f, 1f - t.x * t.x - t.y * t.y)), t.y);
             }
 
             int tri = 0;
@@ -160,15 +162,17 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
                 triangles[tri++] = b; triangles[tri++] = c; triangles[tri++] = d;
             }
 
-            // Side walls from each edge down to the slab bottom, flat coloured. Edges walk so the wall faces outwards.
+            // Side walls from each edge down to the slab bottom, flat coloured, with their outward face normals. Edges walk
+            // so the wall faces outwards.
             float bottom = minHeight - baseDepth;
-            Color front = sideColour * 0.92f, back = sideColour * 0.84f;
-            front.a = back.a = 1f;
+            Color wall = sideColour;
+            wall.a = 1f;
+            Color wallLinear = wall.linear;
             int v = top;
-            tri = AddWall(n, k => k, vertices, colours, triangles, ref v, tri, bottom, front.linear);                              // south (-z)
-            tri = AddWall(n, k => k * n + (n - 1), vertices, colours, triangles, ref v, tri, bottom, front.linear);                // east (+x)
-            tri = AddWall(n, k => (n - 1) * n + (n - 1 - k), vertices, colours, triangles, ref v, tri, bottom, back.linear);       // north (+z)
-            AddWall(n, k => (n - 1 - k) * n, vertices, colours, triangles, ref v, tri, bottom, back.linear);                       // west (-x)
+            tri = AddWall(n, k => k, vertices, colours, normals, triangles, ref v, tri, bottom, wallLinear, Vector3.back);                         // south (-z)
+            tri = AddWall(n, k => k * n + (n - 1), vertices, colours, normals, triangles, ref v, tri, bottom, wallLinear, Vector3.right);          // east (+x)
+            tri = AddWall(n, k => (n - 1) * n + (n - 1 - k), vertices, colours, normals, triangles, ref v, tri, bottom, wallLinear, Vector3.forward); // north (+z)
+            AddWall(n, k => (n - 1 - k) * n, vertices, colours, normals, triangles, ref v, tri, bottom, wallLinear, Vector3.left);                  // west (-x)
 
             if (mesh == null)
             {
@@ -179,14 +183,14 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
             mesh.vertices = vertices;
             mesh.colors = colours;
             mesh.triangles = triangles;
-            mesh.RecalculateNormals();
+            mesh.SetNormals(normals);
             mesh.RecalculateBounds();
             GetComponent<MeshFilter>().sharedMesh = mesh;
             IsReady = true;
         }
 
-        private static int AddWall(int n, System.Func<int, int> edge, Vector3[] vertices, Color[] colours, int[] triangles,
-            ref int v, int tri, float bottom, Color colour)
+        private static int AddWall(int n, System.Func<int, int> edge, Vector3[] vertices, Color[] colours, Vector3[] normals,
+            int[] triangles, ref int v, int tri, float bottom, Color colour, Vector3 normal)
         {
             int start = v;
             for (int k = 0; k < n; k++)
@@ -196,6 +200,8 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
                 vertices[v + 1] = new Vector3(p.x, bottom, p.z);
                 colours[v] = colour;
                 colours[v + 1] = colour;
+                normals[v] = normal;
+                normals[v + 1] = normal;
                 v += 2;
             }
             for (int k = 0; k < n - 1; k++)

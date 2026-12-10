@@ -4,6 +4,9 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/DemoStaged/FloatingPatchStaged.unity
+    guid: 27acd3bd9495bf34da4b3bb33711ee9d
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

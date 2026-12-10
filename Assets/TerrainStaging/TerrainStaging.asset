@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f523b8c22c8362e4896feb6a4066898b, type: 3}
+  m_Name: TerrainStaging
+  m_EditorClassIdentifier: DanielFuzesi.Terrain.Staging::DanielFuzesi.Terrain.Staging.TerrainStagingProfile
+  backgroundColour: {r: 0.79, g: 0.83, b: 0.86, a: 1}
+  ambientColour: {r: 0.79, g: 0.83, b: 0.86, a: 1}
+  sunEuler: {x: 50, y: 130, z: 0}
+  sunColour: {r: 1, g: 0.97, b: 0.92, a: 1}
+  sunIntensity: 1
+  shadeMin: 0.62
+  shadeMax: 1.04
+  fieldOfView: 30
+  nearClipInSubjectSizes: 0.0025
+  farClipInSubjectSizes: 10
+  heroPose:
+    name: hero
+    yawDegrees: 225
+    pitchDegrees: 28
+    distanceInSubjectSizes: 2.5
+    targetHeightInSubjectSizes: 0.05
+  turntableDegreesPerSecond: 3
+  turntableStartDegrees: 0
+  lowColour: {r: 0.72156864, g: 0.84705883, b: 0.65882355, a: 1}
+  lowHeight: 0
+  highColour: {r: 0.80784315, g: 0.87058824, b: 0.6666667, a: 1}
+  highHeight: 650
+  rockColour: {r: 0.74509805, g: 0.7607843, b: 0.78431374, a: 1}
+  rockSlopeStart: 0.84
+  rockSlopeFull: 0.72
+  snowColour: {r: 0.9647059, g: 0.96862745, b: 0.98039216, a: 1}
+  snowStartHeight: 950
+  snowFullHeight: 1100
+  snowSlopeSteep: 0.55
+  snowSlopeFlat: 0.75
+  sideColour: {r: 0.8, g: 0.81960785, b: 0.8392157, a: 1}
+  captureWidth: 1920
+  captureHeight: 1080
+  captureWarmupFrames: 30
+  capturePoses:
+  - name: hero
+    yawDegrees: 225
+    pitchDegrees: 28
+    distanceInSubjectSizes: 2.5
+    targetHeightInSubjectSizes: 0.05
+  - name: opposite
+    yawDegrees: 45
+    pitchDegrees: 28
+    distanceInSubjectSizes: 2.5
+    targetHeightInSubjectSizes: 0.05
+  - name: top
+    yawDegrees: 180
+    pitchDegrees: 89
+    distanceInSubjectSizes: 2.5
+    targetHeightInSubjectSizes: 0
+  - name: low
+    yawDegrees: 270
+    pitchDegrees: 12
+    distanceInSubjectSizes: 2.1
+    targetHeightInSubjectSizes: 0.1

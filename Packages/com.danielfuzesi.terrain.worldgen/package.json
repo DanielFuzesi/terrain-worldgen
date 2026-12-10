@@ -16,7 +16,7 @@
   "samples": [
     {
       "displayName": "Floating Patch",
-      "description": "A square terrain patch generated from the climate, landform and biome settings, coloured by biome, with a slow orbiting camera. Needs no other terrain package.",
+      "description": "A square terrain patch generated from the climate, landform and biome settings and coloured by biome, slowly turning in front of the camera. Needs no other terrain package.",
       "path": "Samples~/FloatingPatch"
     },
     {
