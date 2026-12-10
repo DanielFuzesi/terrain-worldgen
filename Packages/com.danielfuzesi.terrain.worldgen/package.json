@@ -12,5 +12,12 @@
     "com.unity.collections": "2.6.2",
     "com.unity.mathematics": "1.3.3",
     "com.unity.render-pipelines.universal": "17.3.0"
-  }
+  },
+  "samples": [
+    {
+      "displayName": "Floating Patch",
+      "description": "A square terrain patch generated from the climate, landform and biome settings, coloured by biome, with a slow orbiting camera. Needs no other terrain package.",
+      "path": "Samples~/FloatingPatch"
+    }
+  ]
 }
