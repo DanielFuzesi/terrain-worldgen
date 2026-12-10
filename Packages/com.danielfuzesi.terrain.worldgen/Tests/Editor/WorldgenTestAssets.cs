@@ -20,11 +20,12 @@ namespace DanielFuzesi.Terrain.Worldgen.Tests
         }
 
         // Golden files live in a "~" folder, which Unity does not import, so they are read from disk.
+        // The writer always writes "\n"; a Git install can check the golden files out with "\r\n", so those are folded.
         public static string ReadGolden(string fileName)
         {
             UnityEditor.PackageManager.PackageInfo package = UnityEditor.PackageManager.PackageInfo.FindForAssetPath(FixturePath);
             Assert.IsNotNull(package, "The worldgen package is not registered.");
-            return File.ReadAllText(package.resolvedPath + "/Tests/Fixtures/Golden~/" + fileName);
+            return File.ReadAllText(package.resolvedPath + "/Tests/Fixtures/Golden~/" + fileName).Replace("\r\n", "\n");
         }
     }
 
