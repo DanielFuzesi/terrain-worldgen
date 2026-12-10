@@ -1,0 +1,16 @@
+{
+    "name": "DanielFuzesi.Terrain.Worldgen.Quadtree",
+    "rootNamespace": "DanielFuzesi.Terrain.Worldgen",
+    "references": [ "DanielFuzesi.Terrain.Worldgen", "DanielFuzesi.Terrain.Quadtree", "Unity.Collections", "Unity.Mathematics" ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [ "DANIELFUZESI_TERRAIN_QUADTREE" ],
+    "versionDefines": [
+        { "name": "com.danielfuzesi.terrain.quadtree", "expression": "0.1.0", "define": "DANIELFUZESI_TERRAIN_QUADTREE" }
+    ],
+    "noEngineReferences": false
+}

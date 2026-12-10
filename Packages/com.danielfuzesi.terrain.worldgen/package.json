@@ -1,0 +1,16 @@
+{
+  "name": "com.danielfuzesi.terrain.worldgen",
+  "version": "0.1.0",
+  "displayName": "Terrain Worldgen",
+  "description": "Climate and biome world generation for GPU terrain in URP. Noise layers, landforms, smooth biome blending and an erosion filter run on the GPU; a CPU mirror drives previews and validation; an editor writes the shader definitions into your project. An optional bridge feeds the terrain quadtree package.",
+  "unity": "6000.3",
+  "author": { "name": "Dániel Füzesi", "url": "https://github.com/DanielFuzesi" },
+  "license": "MIT",
+  "keywords": [ "terrain", "worldgen", "biomes", "noise", "erosion", "procedural", "compute", "urp" ],
+  "dependencies": {
+    "com.unity.burst": "1.8.27",
+    "com.unity.collections": "2.6.2",
+    "com.unity.mathematics": "1.3.3",
+    "com.unity.render-pipelines.universal": "17.3.0"
+  }
+}

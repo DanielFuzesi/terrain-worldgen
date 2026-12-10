@@ -1,0 +1,14 @@
+{
+    "name": "DanielFuzesi.Terrain.Worldgen",
+    "rootNamespace": "DanielFuzesi.Terrain.Worldgen",
+    "references": [ "Unity.Burst", "Unity.Collections", "Unity.Mathematics" ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
