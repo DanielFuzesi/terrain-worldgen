@@ -1,0 +1,16 @@
+{
+    "name": "DanielFuzesi.Terrain.Worldgen.Quadtree.Tests.Editor",
+    "rootNamespace": "DanielFuzesi.Terrain.Worldgen.Tests",
+    "references": [ "DanielFuzesi.Terrain.Worldgen", "DanielFuzesi.Terrain.Worldgen.Editor", "DanielFuzesi.Terrain.Worldgen.Tests.Editor", "DanielFuzesi.Terrain.Quadtree", "DanielFuzesi.Terrain.Worldgen.Quadtree", "Unity.Collections", "Unity.Mathematics", "UnityEngine.TestRunner", "UnityEditor.TestRunner" ],
+    "includePlatforms": [ "Editor" ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [ "nunit.framework.dll" ],
+    "autoReferenced": false,
+    "defineConstraints": [ "UNITY_INCLUDE_TESTS", "DANIELFUZESI_TERRAIN_QUADTREE" ],
+    "versionDefines": [
+        { "name": "com.danielfuzesi.terrain.quadtree", "expression": "0.1.0", "define": "DANIELFUZESI_TERRAIN_QUADTREE" }
+    ],
+    "noEngineReferences": false
+}

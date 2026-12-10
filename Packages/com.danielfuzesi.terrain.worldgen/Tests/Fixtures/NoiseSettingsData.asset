@@ -1,0 +1,435 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b3721c1af07bf34885bf73f9632a40d, type: 3}
+  m_Name: NoiseSettingsData
+  m_EditorClassIdentifier: 
+  globalNoiseLayers:
+  - name: Temperature
+    settings:
+      isGlobal: 1
+      isLandform: 0
+      color: {r: 0, g: 0, b: 0, a: 0}
+      temperature: {x: 0, y: 0}
+      humidity: {x: 0, y: 0}
+      elevation: {x: 0, y: 0}
+      blendFalloff: 0
+      erosionStrength: 0
+      landformInfluence:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      useAmplitude: 0
+      layerAmplitude: 1
+      averageNoiseValueMinMax:
+        x: -0.6967
+        y: 0.7349
+      noiseType: 3
+      rotationType3D: 0
+      frequency: 0.00022
+      fractalType: 1
+      octaves: 2
+      lacunarity: 2
+      gain: 0.35
+      weightedStrength: 0
+      pingPongStrength: 2
+      cellularDistanceFunction: 1
+      cellularReturnType: 1
+      cellularJitterMod: 1
+      domainWarpType: 0
+      domainRotationType3D: 0
+      domainWarpAmp: 220
+      domainWarpFrequency: 0.00035
+      domainWarpFractalType: 5
+      domainWarpOctaves: 2
+      domainWarpLacunarity: 2
+      domainWarpGain: 0.4
+  - name: Humidity
+    settings:
+      isGlobal: 1
+      isLandform: 0
+      color: {r: 0, g: 0, b: 0, a: 0}
+      temperature: {x: 0, y: 0}
+      humidity: {x: 0, y: 0}
+      elevation: {x: 0, y: 0}
+      blendFalloff: 0
+      erosionStrength: 0
+      landformInfluence:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      useAmplitude: 0
+      layerAmplitude: 1
+      averageNoiseValueMinMax:
+        x: -0.6967
+        y: 0.7349
+      noiseType: 3
+      rotationType3D: 0
+      frequency: 0.00028
+      fractalType: 1
+      octaves: 2
+      lacunarity: 2
+      gain: 0.35
+      weightedStrength: 0
+      pingPongStrength: 2
+      cellularDistanceFunction: 1
+      cellularReturnType: 1
+      cellularJitterMod: 1
+      domainWarpType: 0
+      domainRotationType3D: 0
+      domainWarpAmp: 220
+      domainWarpFrequency: 0.00035
+      domainWarpFractalType: 5
+      domainWarpOctaves: 2
+      domainWarpLacunarity: 2
+      domainWarpGain: 0.4
+  - name: Elevation
+    settings:
+      isGlobal: 1
+      isLandform: 0
+      color: {r: 0, g: 0, b: 0, a: 0}
+      temperature: {x: 0, y: 0}
+      humidity: {x: 0, y: 0}
+      elevation: {x: 0, y: 0}
+      blendFalloff: 0
+      erosionStrength: 0
+      landformInfluence:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      useAmplitude: 0
+      layerAmplitude: 1
+      averageNoiseValueMinMax:
+        x: -0.6967
+        y: 0.7349
+      noiseType: 3
+      rotationType3D: 0
+      frequency: 0.00009
+      fractalType: 1
+      octaves: 2
+      lacunarity: 2
+      gain: 0.35
+      weightedStrength: 0
+      pingPongStrength: 2
+      cellularDistanceFunction: 1
+      cellularReturnType: 1
+      cellularJitterMod: 1
+      domainWarpType: 0
+      domainRotationType3D: 0
+      domainWarpAmp: 140
+      domainWarpFrequency: 0.00035
+      domainWarpFractalType: 5
+      domainWarpOctaves: 2
+      domainWarpLacunarity: 2
+      domainWarpGain: 0.4
+  - name: Warp
+    settings:
+      isGlobal: 1
+      isLandform: 0
+      color: {r: 0, g: 0, b: 0, a: 0}
+      temperature: {x: 0, y: 0}
+      humidity: {x: 0, y: 0}
+      elevation: {x: 0, y: 0}
+      blendFalloff: 0
+      erosionStrength: 0
+      landformInfluence:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      useAmplitude: 0
+      layerAmplitude: 1
+      averageNoiseValueMinMax:
+        x: -0.6967
+        y: 0.7349
+      noiseType: 0
+      rotationType3D: 0
+      frequency: 0.00022
+      fractalType: 1
+      octaves: 2
+      lacunarity: 2
+      gain: 0.35
+      weightedStrength: 0
+      pingPongStrength: 2
+      cellularDistanceFunction: 1
+      cellularReturnType: 1
+      cellularJitterMod: 1
+      domainWarpType: 1
+      domainRotationType3D: 0
+      domainWarpAmp: 700
+      domainWarpFrequency: 0.00022222222
+      domainWarpFractalType: 4
+      domainWarpOctaves: 2
+      domainWarpLacunarity: 2
+      domainWarpGain: 0.5
+  landformNoiseLayers:
+  - name: Ranges
+    settings:
+      isGlobal: 0
+      isLandform: 1
+      color: {r: 0.5801887, g: 0.9765601, b: 1, a: 0}
+      temperature: {x: -1, y: 1}
+      humidity: {x: -1, y: 1}
+      elevation: {x: 0.2, y: 1}
+      blendFalloff: 0.4
+      erosionStrength: 0
+      landformInfluence:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      useAmplitude: 1
+      layerAmplitude: 1600
+      averageNoiseValueMinMax:
+        x: -1.0057182
+        y: 0.993646
+      noiseType: 0
+      rotationType3D: 0
+      frequency: 0.00016
+      fractalType: 1
+      octaves: 3
+      lacunarity: 2
+      gain: 0.25
+      weightedStrength: 0
+      pingPongStrength: 0
+      cellularDistanceFunction: 0
+      cellularReturnType: 0
+      cellularJitterMod: 0
+      domainWarpType: 0
+      domainRotationType3D: 0
+      domainWarpAmp: 180
+      domainWarpFrequency: 0.0003
+      domainWarpFractalType: 5
+      domainWarpOctaves: 3
+      domainWarpLacunarity: 2
+      domainWarpGain: 0.4
+  - name: Hills
+    settings:
+      isGlobal: 0
+      isLandform: 1
+      color: {r: 0.6472123, g: 1, b: 0.6273585, a: 0}
+      temperature: {x: -1, y: 1}
+      humidity: {x: -1, y: 1}
+      elevation: {x: -1, y: 1}
+      blendFalloff: 0.1
+      erosionStrength: 0
+      landformInfluence:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      useAmplitude: 1
+      layerAmplitude: 70
+      averageNoiseValueMinMax:
+        x: -0.9994594
+        y: 0.9837101
+      noiseType: 0
+      rotationType3D: 0
+      frequency: 0.00065
+      fractalType: 1
+      octaves: 3
+      lacunarity: 2
+      gain: 0.35
+      weightedStrength: 0
+      pingPongStrength: 0
+      cellularDistanceFunction: 0
+      cellularReturnType: 0
+      cellularJitterMod: 0
+      domainWarpType: 0
+      domainRotationType3D: 0
+      domainWarpAmp: 6.32
+      domainWarpFrequency: 0.09199632
+      domainWarpFractalType: 0
+      domainWarpOctaves: 1
+      domainWarpLacunarity: 1
+      domainWarpGain: 0
+  - name: Dunes
+    settings:
+      isGlobal: 0
+      isLandform: 1
+      color: {r: 1, g: 0.75526553, b: 0.41037738, a: 0}
+      temperature: {x: -0.53, y: 1}
+      humidity: {x: -1, y: -0.06}
+      elevation: {x: -1, y: 0.3}
+      blendFalloff: 0.3
+      erosionStrength: 0
+      landformInfluence:
+        x: 0
+        y: 0
+        z: 0
+        w: 0
+      useAmplitude: 1
+      layerAmplitude: 60
+      averageNoiseValueMinMax:
+        x: -0.94066876
+        y: 0.13525574
+      noiseType: 2
+      rotationType3D: 0
+      frequency: 0.0025
+      fractalType: 1
+      octaves: 2
+      lacunarity: 1
+      gain: -0.1
+      weightedStrength: 1.12
+      pingPongStrength: 2.38
+      cellularDistanceFunction: 1
+      cellularReturnType: 1
+      cellularJitterMod: 0.88
+      domainWarpType: 1
+      domainRotationType3D: 0
+      domainWarpAmp: 430
+      domainWarpFrequency: 0.0019
+      domainWarpFractalType: 0
+      domainWarpOctaves: 1
+      domainWarpLacunarity: 2
+      domainWarpGain: 0.5
+  biomeNoiseLayers:
+  - name: Mountain
+    settings:
+      isGlobal: 0
+      isLandform: 0
+      color: {r: 0.5801887, g: 0.9765601, b: 1, a: 0}
+      temperature: {x: -1, y: -0.6}
+      humidity: {x: -1, y: 1}
+      elevation: {x: -0.1, y: 1}
+      blendFalloff: 0.25
+      erosionStrength: 0.16
+      landformInfluence:
+        x: 1
+        y: 0.4
+        z: 0
+        w: 0
+      useAmplitude: 1
+      layerAmplitude: 1400
+      averageNoiseValueMinMax:
+        x: -1.0149928
+        y: 1.0395097
+      noiseType: 0
+      rotationType3D: 0
+      frequency: 0.00016
+      fractalType: 2
+      octaves: 4
+      lacunarity: 2.2
+      gain: 0.22
+      weightedStrength: 0
+      pingPongStrength: 0
+      cellularDistanceFunction: 0
+      cellularReturnType: 0
+      cellularJitterMod: 0
+      domainWarpType: 1
+      domainRotationType3D: 0
+      domainWarpAmp: 180
+      domainWarpFrequency: 0.0003
+      domainWarpFractalType: 5
+      domainWarpOctaves: 3
+      domainWarpLacunarity: 2
+      domainWarpGain: 0.4
+  - name: Plains
+    settings:
+      isGlobal: 0
+      isLandform: 0
+      color: {r: 0.6472123, g: 1, b: 0.6273585, a: 0}
+      temperature: {x: -1, y: 1}
+      humidity: {x: -1, y: 1}
+      elevation: {x: -1, y: 1}
+      blendFalloff: 0.1
+      erosionStrength: 0.09
+      landformInfluence:
+        x: 0.75
+        y: 1
+        z: 0
+        w: 0
+      useAmplitude: 1
+      layerAmplitude: 70
+      averageNoiseValueMinMax:
+        x: -0.9994594
+        y: 0.9837101
+      noiseType: 0
+      rotationType3D: 0
+      frequency: 0.00065
+      fractalType: 1
+      octaves: 3
+      lacunarity: 2
+      gain: 0.35
+      weightedStrength: 0
+      pingPongStrength: 0
+      cellularDistanceFunction: 0
+      cellularReturnType: 0
+      cellularJitterMod: 0
+      domainWarpType: 0
+      domainRotationType3D: 0
+      domainWarpAmp: 6.32
+      domainWarpFrequency: 0.09199632
+      domainWarpFractalType: 0
+      domainWarpOctaves: 1
+      domainWarpLacunarity: 1
+      domainWarpGain: 0
+  - name: Desert
+    settings:
+      isGlobal: 0
+      isLandform: 0
+      color: {r: 1, g: 0.75526553, b: 0.41037738, a: 0}
+      temperature: {x: 0.1, y: 1}
+      humidity: {x: -1, y: -0.15}
+      elevation: {x: -1, y: 1}
+      blendFalloff: 0.202
+      erosionStrength: 0
+      landformInfluence:
+        x: 0.55
+        y: 0.25
+        z: 1
+        w: 0
+      useAmplitude: 1
+      layerAmplitude: 90
+      averageNoiseValueMinMax:
+        x: -0.9615591
+        y: 1.0211238
+      noiseType: 0
+      rotationType3D: 0
+      frequency: 0.00025
+      fractalType: 3
+      octaves: 2
+      lacunarity: 2
+      gain: 0.3
+      weightedStrength: 0.25
+      pingPongStrength: 2.38
+      cellularDistanceFunction: 0
+      cellularReturnType: 1
+      cellularJitterMod: 1
+      domainWarpType: 3
+      domainRotationType3D: 0
+      domainWarpAmp: 327.5
+      domainWarpFrequency: 0.003030303
+      domainWarpFractalType: 5
+      domainWarpOctaves: 2
+      domainWarpLacunarity: 2
+      domainWarpGain: 0.5
+  defaultBiome: Plains
+  baseHeightAmplitude: 400
+  latitudeStrength: 0.35
+  latitudePeriod: 60000
+  temperatureLapsePerKm: 0.4
+  evaporation: 0.25
+  windDirection: 30
+  rainDistance: 3000
+  windwardStrength: 0.6
+  rainShadowStrength: 0.9
+  erosionScale: 700
+  erosionSlopePower: 0.6
+  erosionCellScale: 1
+  erosionHeightOffset: -0.5
+  erosionOctaves: 5
+  erosionGain: 0.5
+  erosionLacunarity: 2
+  generatedFolder: Generated
