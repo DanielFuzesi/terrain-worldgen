@@ -11,7 +11,7 @@ What it does:
 
 ![An 8 km terrain patch coloured by biome, floating on a light background](docs/terrain-worldgen.png)
 
-The screenshot shows the Floating Patch sample, which needs no other terrain package. In this repository the demo is in `Assets/Demo`.
+The screenshot shows the Floating Patch sample, which needs no other terrain package. In this repository the demo scene is `Assets/DemoStaged/FloatingPatchStaged.unity`; the Floating Patch sample shows the same patch on its own.
 
 ## Install
 
