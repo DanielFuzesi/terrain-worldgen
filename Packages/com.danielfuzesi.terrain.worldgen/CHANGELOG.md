@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 (2026-12-11)
+
+- Floating Patch sample: a Feature Blend slider fades the patch between its plain geology and the generated biomes.
+- README files for the Floating Patch and Quadtree Bridge samples.
+- Repository demo project: one demo scene on the shared staging that loops from the plain geology to the generated
+  biomes, a square capture tool for screenshots and one-loop videos, and a square README image.
+- No change to the package code.
+
 ## 0.1.0 (2026-12-11)
 
 First release.

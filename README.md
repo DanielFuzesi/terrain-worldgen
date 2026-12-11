@@ -17,11 +17,11 @@ The screenshot shows the demo scene `Assets/DemoStaged/FloatingPatchStaged.unity
 
 In the Package Manager, choose + > Install package from git URL and enter:
 
-    https://github.com/DanielFuzesi/terrain-worldgen.git?path=/Packages/com.danielfuzesi.terrain.worldgen#v0.1.0
+    https://github.com/DanielFuzesi/terrain-worldgen.git?path=/Packages/com.danielfuzesi.terrain.worldgen#v0.1.1
 
 The bridge and the Quadtree Bridge sample need Terrain Quadtree. Unity does not resolve Git dependencies between packages, so add it with its own URL first:
 
-    https://github.com/DanielFuzesi/terrain-quadtree.git?path=/Packages/com.danielfuzesi.terrain.quadtree#v0.1.0
+    https://github.com/DanielFuzesi/terrain-quadtree.git?path=/Packages/com.danielfuzesi.terrain.quadtree#v0.2.0
 
 ## Requirements
 

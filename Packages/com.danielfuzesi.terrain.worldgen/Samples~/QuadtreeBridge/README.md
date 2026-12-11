@@ -6,7 +6,7 @@ Endless terrain: Terrain Quadtree draws it and takes each leaf's height, normal,
 
 Terrain Quadtree, installed before this sample from its own Git URL (Unity does not resolve Git dependencies between packages):
 
-    https://github.com/DanielFuzesi/terrain-quadtree.git?path=/Packages/com.danielfuzesi.terrain.quadtree#v0.1.0
+    https://github.com/DanielFuzesi/terrain-quadtree.git?path=/Packages/com.danielfuzesi.terrain.quadtree#v0.2.0
 
 With it installed, the bridge assembly `DanielFuzesi.Terrain.Worldgen.Quadtree` compiles.
 

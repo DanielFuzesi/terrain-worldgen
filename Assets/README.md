@@ -33,7 +33,7 @@ In an open editor, Tools > Terrain Staging > Record One Loop (Recorder) records 
 
 Requirements: Unity 6000.3, URP 17.3, a GPU with compute shaders.
 
-1. Package Manager > + > Install package from git URL: `https://github.com/DanielFuzesi/terrain-worldgen.git?path=/Packages/com.danielfuzesi.terrain.worldgen#v0.1.0`. It needs no other terrain package.
+1. Package Manager > + > Install package from git URL: `https://github.com/DanielFuzesi/terrain-worldgen.git?path=/Packages/com.danielfuzesi.terrain.worldgen#v0.1.1`. It needs no other terrain package.
 2. Create the settings with Assets > Create > Terrain > Noise Settings Data, or start from the Floating Patch sample (Package Manager > Terrain Worldgen > Samples).
 3. Open a scene with a terrain that implements `IWorldgenHost` (the sample's `WorldgenPatchDemo`, or the quadtree bridge below): Generate reads its maximum height.
 4. Tools > Terrain Noise Editor: edit the layers, landforms and biomes, then press Generate. It writes `TerrainNoiseDefinitions.cginc`, `TerrainNoiseSampling.compute` and `TerrainNoiseValidation.compute` into the asset's generated folder (`Generated` next to the asset by default).
@@ -41,7 +41,7 @@ Requirements: Unity 6000.3, URP 17.3, a GPU with compute shaders.
 
 Batch: `-executeMethod DanielFuzesi.Terrain.Worldgen.Editor.TerrainNoiseBatch.GenerateBatch -noiseSettings <asset> -terrainScene <scene>`; `CheckBatch` with the same arguments exits 1 when a generated file is out of date. Tools > Terrain holds the validation tools.
 
-With Terrain Quadtree (optional): install it first with `https://github.com/DanielFuzesi/terrain-quadtree.git?path=/Packages/com.danielfuzesi.terrain.quadtree#v0.1.0` (Unity does not resolve Git dependencies between packages). The bridge assembly then compiles and Generate also writes `TerrainHeights.compute`. Put `QuadtreeWorldgenSource` on the `LinearQuadTreeManager` object (or in its `heightSource` field) with `heightsCompute` set to the generated `TerrainHeights.compute`, and add a `SeedManager`. The Quadtree Bridge sample is a working setup.
+With Terrain Quadtree (optional): install it first with `https://github.com/DanielFuzesi/terrain-quadtree.git?path=/Packages/com.danielfuzesi.terrain.quadtree#v0.2.0` (Unity does not resolve Git dependencies between packages). The bridge assembly then compiles and Generate also writes `TerrainHeights.compute`. Put `QuadtreeWorldgenSource` on the `LinearQuadTreeManager` object (or in its `heightSource` field) with `heightsCompute` set to the generated `TerrainHeights.compute`, and add a `SeedManager`. The Quadtree Bridge sample is a working setup.
 
 ## Folders
 

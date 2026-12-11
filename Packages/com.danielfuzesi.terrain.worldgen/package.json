@@ -1,6 +1,6 @@
 {
   "name": "com.danielfuzesi.terrain.worldgen",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Terrain Worldgen",
   "description": "Climate and biome world generation for GPU terrain in URP. Noise layers, landforms, smooth biome blending and an erosion filter run on the GPU; a CPU mirror drives previews and validation; an editor writes the shader definitions into your project. An optional bridge feeds the terrain quadtree package.",
   "unity": "6000.3",
