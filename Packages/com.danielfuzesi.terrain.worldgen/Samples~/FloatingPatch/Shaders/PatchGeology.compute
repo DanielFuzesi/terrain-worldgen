@@ -1,0 +1,45 @@
+// Plain geology of the floating patch, the base state of Feature Blend: the height that the elevation layer and the
+// landforms give before biomes scale the landforms and before erosion. sample_base with every landform at full
+// strength in every biome returns exactly that height (the geology height the climate reads). The normal uses the
+// forward stencil of get_terrain_sample: this point, +x and +z, one texel apart.
+#pragma kernel SampleGeology
+
+#include "../Generated/TerrainNoiseDefinitions.cginc"
+#include "Packages/com.danielfuzesi.terrain.worldgen/Shaders/Noise/NoiseExtensions.cginc"
+
+StructuredBuffer<float2> geology_positions;
+// xy: normal.xz, z: 0, w: normalized geology height (the packing of validation_terrain)
+RWStructuredBuffer<float4> geology_terrain;
+uint geology_count;
+float geology_texel;
+
+float geology_height(float2 worldP, biome_settings biomes[MAX_BIOMES], landform_settings landforms[MAX_LANDFORMS])
+{
+    float weights[MAX_BIOMES];
+    float3 climate;
+    return sample_base(worldP, biomes, landforms, weights, climate) * maxTerrainHeight;
+}
+
+[numthreads(64, 1, 1)]
+void SampleGeology(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= geology_count)
+        return;
+
+    biome_settings biomes[MAX_BIOMES];
+    landform_settings landforms[MAX_LANDFORMS];
+    get_biome_settings(biomes);
+    get_landform_settings(landforms);
+    // The biome weights sum to 1 (the default biome takes the rest), so influence 1 everywhere leaves every landform as
+    // the elevation layer placed it.
+    [unroll] for (uint b = 0; b < MAX_BIOMES; b++)
+        [unroll] for (uint f = 0; f < MAX_LANDFORMS; f++)
+            biomes[b].influence[f] = 1.0f;
+
+    float2 p = geology_positions[id.x];
+    float h0 = geology_height(p, biomes, landforms);
+    float h1 = geology_height(p + float2(geology_texel, 0.0f), biomes, landforms);
+    float h2 = geology_height(p + float2(0.0f, geology_texel), biomes, landforms);
+    float3 normal = normalize(float3(h0 - h1, geology_texel, h0 - h2));
+    geology_terrain[id.x] = float4(normal.xz, 0.0f, maxTerrainHeight != 0.0f ? h0 / maxTerrainHeight : 0.0f);
+}

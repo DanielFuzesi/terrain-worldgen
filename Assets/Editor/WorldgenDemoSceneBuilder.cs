@@ -23,6 +23,7 @@ public static class WorldgenDemoSceneBuilder
     private const string MaterialPath = "Assets/Demo/Materials/PatchVertexColour.mat";
     private const string ShaderPath = "Assets/Demo/Shaders/PatchVertexColour.shader";
     private const string SamplingPath = "Assets/Demo/Generated/TerrainNoiseSampling.compute";
+    private const string GeologyPath = "Assets/Demo/Shaders/PatchGeology.compute";
 
     // Scene values of the demo: the patch is the subject and turns on the turntable.
     public const float SubjectSize = 8000f;
@@ -134,7 +135,9 @@ public static class WorldgenDemoSceneBuilder
         var patch = patchObject.AddComponent<WorldgenPatchDemo>();
         var so = new SerializedObject(patch);
         Set(so, "samplingCompute").objectReferenceValue = LoadAsset<ComputeShader>(SamplingPath);
+        Set(so, "geologyCompute").objectReferenceValue = LoadAsset<ComputeShader>(GeologyPath);
         Set(so, "sideColour").colorValue = profile.sideColour;
+        Set(so, "plainColour").colorValue = profile.lowColour;
         so.ApplyModifiedPropertiesWithoutUndo();
         return patch;
     }

@@ -1,6 +1,12 @@
-// Floating patch shader: biome vertex colours as albedo, lit with the shared staging shading and the main light.
+// Floating patch shader: biome vertex colours as albedo, faded from the plain geology by Feature Blend, lit with the
+// shared staging shading and the main light.
 Shader "DanielFuzesi/Terrain Worldgen/Patch Vertex Colour"
 {
+    Properties
+    {
+        [HideInInspector] _PatchFeatureBlend ("Feature Blend", Range(0, 1)) = 1
+    }
+
     SubShader
     {
         Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" }
@@ -21,7 +27,11 @@ Shader "DanielFuzesi/Terrain Worldgen/Patch Vertex Colour"
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
                 half4 color : COLOR;
+                float4 plainShape : TEXCOORD1; // plain geology: xyz normal, w height (Feature Blend 0)
+                float4 plainColour : TEXCOORD2; // plain colour, linear
             };
+
+            float _PatchFeatureBlend; // per renderer, set by WorldgenPatchDemo
 
             struct Varyings
             {
@@ -33,10 +43,21 @@ Shader "DanielFuzesi/Terrain Worldgen/Patch Vertex Colour"
             Varyings vert(Attributes input)
             {
                 Varyings output;
-                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                float3 positionOS = input.positionOS.xyz;
+                float3 normalOS = input.normalOS;
+                half4 colour = input.color;
+                // Below 1 the patch moves towards the plain geology; at exactly 1 the inputs pass through unchanged.
+                if (_PatchFeatureBlend < 1.0)
+                {
+                    float t = saturate(_PatchFeatureBlend);
+                    positionOS.y = lerp(input.plainShape.w, positionOS.y, t);
+                    normalOS = lerp(input.plainShape.xyz, normalOS, t);
+                    colour.rgb = lerp((half3)input.plainColour.rgb, colour.rgb, (half)t);
+                }
+                output.positionCS = TransformObjectToHClip(positionOS);
                 // World normal: the patch turns on the turntable, the sun does not.
-                output.normalWS = TransformObjectToWorldNormal(input.normalOS);
-                output.color = input.color;
+                output.normalWS = TransformObjectToWorldNormal(normalOS);
+                output.color = colour;
                 return output;
             }
 

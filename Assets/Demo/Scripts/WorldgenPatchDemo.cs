@@ -7,12 +7,16 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
     /// A square terrain patch generated on the GPU from the generated TerrainNoiseSampling.compute (kernel SampleTerrain),
     /// coloured by biome, with side walls so it reads as a floating slab. The mesh carries the generated normals for
     /// lighting. Regenerates when the seed, size or resolution changes, or when the Terrain Noise Editor asks after Generate.
+    /// Feature Blend fades the patch in the shader between the plain geology (0) and the generated terrain (1); nothing
+    /// is regenerated.
     /// </summary>
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
     public sealed class WorldgenPatchDemo : MonoBehaviour, IWorldgenHost
     {
         [Tooltip("The demo's generated Generated/TerrainNoiseSampling.compute.")]
         [SerializeField] private ComputeShader samplingCompute;
+        [Tooltip("The demo's Shaders/PatchGeology.compute: the plain geology shown at Feature Blend 0. Empty: Feature Blend changes only the colour.")]
+        [SerializeField] private ComputeShader geologyCompute;
         [SerializeField] private int seedRoot = 104729;
         [SerializeField][Min(1000)] private float patchSize = 8000f;
         [SerializeField][Range(65, 513)] private int resolution = 257;
@@ -23,16 +27,27 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
         [SerializeField] private Color plainsColour = new Color32(184, 216, 168, 255);
         [SerializeField] private Color desertColour = new Color32(238, 216, 170, 255);
         [SerializeField] private Color sideColour = new Color32(204, 209, 214, 255);
+        [Tooltip("0: the plain geology (elevation and landforms, before biomes and erosion) in the plain colour. 1: the generated terrain coloured by biome. Applied in the shader; nothing is regenerated.")]
+        [SerializeField, Range(0f, 1f)] private float featureBlend = 1f;
+        [Tooltip("Colour of the plain geology at Feature Blend 0.")]
+        [SerializeField] private Color plainColour = new Color32(184, 216, 168, 255);
+
+        private static readonly int FeatureBlendId = Shader.PropertyToID("_PatchFeatureBlend");
 
         private bool regenerate = true;
         private int requestedSeed, requestedResolution, request;
         private float requestedSize;
-        private ComputeBuffer positionsBuffer, terrainBuffer, weightsBuffer;
-        private Vector4[] terrain;
+        private ComputeBuffer positionsBuffer, terrainBuffer, weightsBuffer, geologyBuffer;
+        private Vector4[] terrain, geology;
         private float[] weights;
         private int pendingReadbacks;
         private bool readbackFailed;
         private Mesh mesh;
+        private MaterialPropertyBlock blendBlock;
+        private MeshRenderer meshRenderer;
+        private float appliedBlend = float.NaN;
+
+        private enum ReadbackKind { Terrain, Weights, Geology }
 
         public bool IsReady { get; private set; }
         public int SeedRoot => seedRoot;
@@ -43,11 +58,34 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
         public float FinestTexel => patchSize / (resolution - 1);
         public void RequestRegenerate() => regenerate = true;
 
+        /// <summary>0 the plain geology, 1 the generated terrain. Applied at once through a property block.</summary>
+        public float FeatureBlend
+        {
+            get => featureBlend;
+            set
+            {
+                featureBlend = Mathf.Clamp01(value);
+                ApplyFeatureBlend();
+            }
+        }
+
+        private void ApplyFeatureBlend()
+        {
+            if (featureBlend == appliedBlend) return;
+            // Allocates only on the first call: the renderer and the block are cached.
+            if (meshRenderer == null) meshRenderer = GetComponent<MeshRenderer>();
+            if (blendBlock == null) blendBlock = new MaterialPropertyBlock();
+            blendBlock.SetFloat(FeatureBlendId, featureBlend);
+            meshRenderer.SetPropertyBlock(blendBlock);
+            appliedBlend = featureBlend;
+        }
+
         [ContextMenu("Regenerate")]
         private void Regenerate() => regenerate = true;
 
         private void Update()
         {
+            ApplyFeatureBlend();
             if (seedRoot != requestedSeed || resolution != requestedResolution || patchSize != requestedSize) regenerate = true;
             if (!regenerate || pendingReadbacks > 0) return;
             regenerate = false;
@@ -89,27 +127,50 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
             samplingCompute.SetInt("rowLength", count);
             samplingCompute.SetFloat("validation_texel", step);
             samplingCompute.SetFloat("maxTerrainHeight", maxTerrainHeight);
-            // Same arithmetic as BiomePreviewRenderer.SeedSet.FromRoot in the editor tools.
-            unchecked
-            {
-                samplingCompute.SetInt("HUMIDITY_SEED", seedRoot + 11);
-                samplingCompute.SetInt("TEMPERATURE_SEED", seedRoot + 29);
-                samplingCompute.SetInt("ELEVATION_SEED", seedRoot + 47);
-                samplingCompute.SetInt("WARP_SEED", seedRoot + 59);
-                samplingCompute.SetInt("LANDFORM_SEED", seedRoot + 71);
-            }
+            SetSeeds(samplingCompute);
             samplingCompute.Dispatch(kernel, (count + 63) / 64, 1, 1);
+
+            if (geologyCompute != null)
+            {
+                geologyBuffer = new ComputeBuffer(count, sizeof(float) * 4);
+                int geologyKernel = geologyCompute.FindKernel("SampleGeology");
+                geologyCompute.SetBuffer(geologyKernel, "geology_positions", positionsBuffer);
+                geologyCompute.SetBuffer(geologyKernel, "geology_terrain", geologyBuffer);
+                // Declared by the shared include; the kernel does not write it.
+                geologyCompute.SetBuffer(geologyKernel, "biome_weights_buffer", weightsBuffer);
+                geologyCompute.SetInt("geology_count", count);
+                geologyCompute.SetFloat("geology_texel", step);
+                geologyCompute.SetFloat("maxTerrainHeight", maxTerrainHeight);
+                SetSeeds(geologyCompute);
+                geologyCompute.Dispatch(geologyKernel, (count + 63) / 64, 1, 1);
+                geology = new Vector4[count];
+            }
+            else geology = null;
 
             terrain = new Vector4[count];
             weights = new float[count * 3];
-            pendingReadbacks = 2;
+            pendingReadbacks = geologyBuffer != null ? 3 : 2;
             readbackFailed = false;
             int thisRequest = request;
-            AsyncGPUReadback.Request(terrainBuffer, r => OnReadback(r, thisRequest, true));
-            AsyncGPUReadback.Request(weightsBuffer, r => OnReadback(r, thisRequest, false));
+            AsyncGPUReadback.Request(terrainBuffer, r => OnReadback(r, thisRequest, ReadbackKind.Terrain));
+            AsyncGPUReadback.Request(weightsBuffer, r => OnReadback(r, thisRequest, ReadbackKind.Weights));
+            if (geologyBuffer != null) AsyncGPUReadback.Request(geologyBuffer, r => OnReadback(r, thisRequest, ReadbackKind.Geology));
         }
 
-        private void OnReadback(AsyncGPUReadbackRequest readback, int forRequest, bool isTerrain)
+        private void SetSeeds(ComputeShader shader)
+        {
+            // Same arithmetic as BiomePreviewRenderer.SeedSet.FromRoot in the editor tools.
+            unchecked
+            {
+                shader.SetInt("HUMIDITY_SEED", seedRoot + 11);
+                shader.SetInt("TEMPERATURE_SEED", seedRoot + 29);
+                shader.SetInt("ELEVATION_SEED", seedRoot + 47);
+                shader.SetInt("WARP_SEED", seedRoot + 59);
+                shader.SetInt("LANDFORM_SEED", seedRoot + 71);
+            }
+        }
+
+        private void OnReadback(AsyncGPUReadbackRequest readback, int forRequest, ReadbackKind kind)
         {
             if (forRequest != request || this == null) return;
             pendingReadbacks--;
@@ -118,8 +179,9 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
                 readbackFailed = true;
                 Debug.LogError("The floating patch readback failed.", this);
             }
-            else if (isTerrain) readback.GetData<Vector4>().CopyTo(terrain);
-            else readback.GetData<float>().CopyTo(weights);
+            else if (kind == ReadbackKind.Terrain) readback.GetData<Vector4>().CopyTo(terrain);
+            else if (kind == ReadbackKind.Weights) readback.GetData<float>().CopyTo(weights);
+            else readback.GetData<Vector4>().CopyTo(geology);
 
             if (pendingReadbacks > 0) return;
             ReleaseBuffers();
@@ -136,9 +198,16 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
             var vertices = new Vector3[top + side];
             var colours = new Color[top + side];
             var normals = new Vector3[top + side];
+            // Feature Blend 0: xyz the plain geology normal, w its height in metres; and the plain colour, linear.
+            var plainShape = new Vector4[top + side];
+            var plainColours = new Vector4[top + side];
             var triangles = new int[(n - 1) * (n - 1) * 6 + 4 * (n - 1) * 6];
 
             float minHeight = float.PositiveInfinity;
+            float minPlain = float.PositiveInfinity, maxPlain = float.NegativeInfinity;
+            Color plainLinear = plainColour;
+            plainLinear.a = 1f;
+            plainLinear = plainLinear.linear;
             for (int z = 0, i = 0; z < n; z++)
             for (int x = 0; x < n; x++, i++)
             {
@@ -151,6 +220,14 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
                 c.a = 1f;
                 colours[i] = c.linear;
                 normals[i] = new Vector3(t.x, Mathf.Sqrt(Mathf.Max(0f, 1f - t.x * t.x - t.y * t.y)), t.y);
+
+                // Without the geology kernel the base repeats the final shape, so only the colour fades.
+                Vector4 g = geology != null ? geology[i] : t;
+                float plainHeight = g.w * maxTerrainHeight;
+                minPlain = Mathf.Min(minPlain, plainHeight);
+                maxPlain = Mathf.Max(maxPlain, plainHeight);
+                plainShape[i] = new Vector4(g.x, Mathf.Sqrt(Mathf.Max(0f, 1f - g.x * g.x - g.y * g.y)), g.y, plainHeight);
+                plainColours[i] = new Vector4(plainLinear.r, plainLinear.g, plainLinear.b, 1f);
             }
 
             int tri = 0;
@@ -168,11 +245,12 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
             Color wall = sideColour;
             wall.a = 1f;
             Color wallLinear = wall.linear;
+            float plainBottom = minPlain - baseDepth;
             int v = top;
-            tri = AddWall(n, k => k, vertices, colours, normals, triangles, ref v, tri, bottom, wallLinear, Vector3.back);                         // south (-z)
-            tri = AddWall(n, k => k * n + (n - 1), vertices, colours, normals, triangles, ref v, tri, bottom, wallLinear, Vector3.right);          // east (+x)
-            tri = AddWall(n, k => (n - 1) * n + (n - 1 - k), vertices, colours, normals, triangles, ref v, tri, bottom, wallLinear, Vector3.forward); // north (+z)
-            AddWall(n, k => (n - 1 - k) * n, vertices, colours, normals, triangles, ref v, tri, bottom, wallLinear, Vector3.left);                  // west (-x)
+            tri = AddWall(n, k => k, vertices, colours, normals, triangles, plainShape, plainColours, ref v, tri, bottom, plainBottom, wallLinear, Vector3.back);                         // south (-z)
+            tri = AddWall(n, k => k * n + (n - 1), vertices, colours, normals, triangles, plainShape, plainColours, ref v, tri, bottom, plainBottom, wallLinear, Vector3.right);          // east (+x)
+            tri = AddWall(n, k => (n - 1) * n + (n - 1 - k), vertices, colours, normals, triangles, plainShape, plainColours, ref v, tri, bottom, plainBottom, wallLinear, Vector3.forward); // north (+z)
+            AddWall(n, k => (n - 1 - k) * n, vertices, colours, normals, triangles, plainShape, plainColours, ref v, tri, bottom, plainBottom, wallLinear, Vector3.left);                  // west (-x)
 
             if (mesh == null)
             {
@@ -184,18 +262,33 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
             mesh.colors = colours;
             mesh.triangles = triangles;
             mesh.SetNormals(normals);
+            mesh.SetUVs(1, plainShape);
+            mesh.SetUVs(2, plainColours);
             mesh.RecalculateBounds();
+            // The shader can move the vertices to the plain geology: keep it inside the bounds.
+            Bounds bounds = mesh.bounds;
+            bounds.Encapsulate(new Vector3(bounds.center.x, maxPlain, bounds.center.z));
+            bounds.Encapsulate(new Vector3(bounds.center.x, plainBottom, bounds.center.z));
+            mesh.bounds = bounds;
             GetComponent<MeshFilter>().sharedMesh = mesh;
             IsReady = true;
         }
 
         private static int AddWall(int n, System.Func<int, int> edge, Vector3[] vertices, Color[] colours, Vector3[] normals,
-            int[] triangles, ref int v, int tri, float bottom, Color colour, Vector3 normal)
+            int[] triangles, Vector4[] plainShape, Vector4[] plainColours, ref int v, int tri, float bottom, float plainBottom,
+            Color colour, Vector3 normal)
         {
             int start = v;
+            var colourVector = new Vector4(colour.r, colour.g, colour.b, colour.a);
             for (int k = 0; k < n; k++)
             {
-                Vector3 p = vertices[edge(k)];
+                int e = edge(k);
+                Vector3 p = vertices[e];
+                // The walls keep their colour and follow the plain geology, so the slab stays closed at every blend.
+                plainShape[v] = new Vector4(normal.x, normal.y, normal.z, plainShape[e].w);
+                plainShape[v + 1] = new Vector4(normal.x, normal.y, normal.z, plainBottom);
+                plainColours[v] = colourVector;
+                plainColours[v + 1] = colourVector;
                 vertices[v] = p;
                 vertices[v + 1] = new Vector3(p.x, bottom, p.z);
                 colours[v] = colour;
@@ -218,7 +311,8 @@ namespace DanielFuzesi.Terrain.Worldgen.Samples
             positionsBuffer?.Release();
             terrainBuffer?.Release();
             weightsBuffer?.Release();
-            positionsBuffer = terrainBuffer = weightsBuffer = null;
+            geologyBuffer?.Release();
+            positionsBuffer = terrainBuffer = weightsBuffer = geologyBuffer = null;
         }
 
         private void OnDestroy()
