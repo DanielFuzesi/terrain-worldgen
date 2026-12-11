@@ -32,6 +32,7 @@ The bridge and the Quadtree Bridge sample need Terrain Quadtree. Unity does not 
 
 - FastNoiseLite by Jordan Peck and contributors (MIT): https://github.com/Auburn/FastNoiseLite. The C# copy is version 1.0.1 and the HLSL copy is version 1.1.1, both with the small changes listed in the notices.
 - The erosion filter is a port of "Terrain Erosion Filter" by Rune Skovbo Johansen (https://www.shadertoy.com/view/33cXW8), which builds on work by Fewes and Clay John (MIT).
+- The capture overlay of the demo project uses the Libre Franklin font (SIL Open Font License 1.1): https://github.com/googlefonts/Libre-Franklin.
 
 ## Licence
 

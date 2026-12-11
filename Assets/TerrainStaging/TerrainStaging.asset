@@ -20,6 +20,7 @@ MonoBehaviour:
   shadeMin: 0.62
   shadeMax: 1.04
   fieldOfView: 30
+  squareFieldOfView: 40
   nearClipInSubjectSizes: 0.0025
   farClipInSubjectSizes: 10
   heroPose:

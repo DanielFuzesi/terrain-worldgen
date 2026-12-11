@@ -32,6 +32,7 @@ Transform:
   m_Children:
   - {fileID: 540579773483845110}
   - {fileID: 8832080525757604662}
+  - {fileID: 2430098057328441587}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3036664302317708093
@@ -53,6 +54,75 @@ MonoBehaviour:
   subjectSize: 4096
   frameCamera: 1
   rotateSubject: 1
+--- !u!1 &5483104584915730197
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2430098057328441587}
+  - component: {fileID: 2827679481088779108}
+  - component: {fileID: 5380681381934241459}
+  m_Layer: 0
+  m_Name: Staging Showcase
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2430098057328441587
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5483104584915730197}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3544279162057980817}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2827679481088779108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5483104584915730197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1726cf425c898f74bb38a562ce2b6647, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DanielFuzesi.Terrain.Staging::DanielFuzesi.Terrain.Staging.StagingShowcase
+  target: {fileID: 0}
+  blendInSeconds: 2.5
+  holdFeatureSeconds: 3
+  blendOutSeconds: 2.5
+  holdBaseSeconds: 2
+  ease: 1
+  animate: 1
+  stillBlend: 1
+--- !u!114 &5380681381934241459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5483104584915730197}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d1f410b483631042893af2b261a7c31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DanielFuzesi.Terrain.Staging::DanielFuzesi.Terrain.Staging.StagingShowcaseOverlay
+  showcase: {fileID: 2827679481088779108}
+  titleFont: {fileID: 12800000, guid: 8e1b291340c781540aa21b96874f7af2, type: 3}
+  labelFont: {fileID: 12800000, guid: 0e5a5123b7d50134e9a75ab332afa2af, type: 3}
+  shader: {fileID: 4800000, guid: f2b63c4f7c78a6a448fc24b7b81a7db5, type: 3}
 --- !u!1 &6834715068360107293
 GameObject:
   m_ObjectHideFlags: 0

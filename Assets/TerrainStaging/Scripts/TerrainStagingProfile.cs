@@ -31,6 +31,8 @@ namespace DanielFuzesi.Terrain.Staging
         [Header("Camera")]
         [Tooltip("Vertical field of view in degrees.")]
         public float fieldOfView = 30f;
+        [Tooltip("Vertical field of view in degrees for square (1:1) media captures.")]
+        public float squareFieldOfView = 40f;
         public float nearClipInSubjectSizes = 0.0025f;
         public float farClipInSubjectSizes = 10f;
         public StagingPose heroPose = new StagingPose("hero", 225f, 28f, 2.5f, 0.05f);

@@ -97,3 +97,7 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FO
 DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
+
+## Libre Franklin
+
+`Assets/TerrainStaging/Fonts/LibreFranklin-Regular.ttf` and `Assets/TerrainStaging/Fonts/LibreFranklin-SemiBold.ttf` are the unchanged static fonts of Libre Franklin from https://github.com/googlefonts/Libre-Franklin (commit 310b7ee). Copyright 2020 The Libre Franklin Project Authors (https://github.com/googlefonts/Libre-Franklin). Licensed under the SIL Open Font License, Version 1.1; the full licence is in `Assets/TerrainStaging/Fonts/OFL.txt`.

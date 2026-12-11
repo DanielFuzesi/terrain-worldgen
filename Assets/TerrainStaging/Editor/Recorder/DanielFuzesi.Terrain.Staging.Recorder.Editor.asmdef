@@ -1,0 +1,29 @@
+{
+    "name": "DanielFuzesi.Terrain.Staging.Recorder.Editor",
+    "rootNamespace": "DanielFuzesi.Terrain.Staging.Editor",
+    "references": [
+        "DanielFuzesi.Terrain.Staging",
+        "DanielFuzesi.Terrain.Staging.Editor",
+        "Unity.Recorder.Editor",
+        "Unity.Recorder"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "DANIELFUZESI_STAGING_RECORDER"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.recorder",
+            "expression": "5.1.8",
+            "define": "DANIELFUZESI_STAGING_RECORDER"
+        }
+    ],
+    "noEngineReferences": false
+}
