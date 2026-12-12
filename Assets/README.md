@@ -28,12 +28,14 @@ Unity does not resolve Git dependencies between packages, so Terrain Quadtree is
 
     https://github.com/DanielFuzesi/terrain-quadtree.git?path=/Packages/com.danielfuzesi.terrain.quadtree#v0.3.0
 
-1. Add Terrain Quadtree with its Git URL above and set up its scene (Window > Terrain > Quadtree > Getting Started). For the full demo world set the Linear Quad Tree Manager to Quad Tree Size 16000, Max Terrain Height 3500, K 8, Max Level 4, Recenter LOD 3, Chunk Nx N Size Medium and Buffer Sizing Factor 1.
-2. Add Quadtree Worldgen Source to the manager's GameObject and set the manager's Height Source to it. Its Heights Compute can stay empty for now.
+Add Terrain Quadtree with its Git URL above. Quickest route: open the Quadtree Bridge sample (Window > Terrain > Worldgen > Getting Started > Open Quadtree Bridge sample), save the scene under your own name, and set the Linear Quad Tree Manager's K to 8 and Instanced Material to your terrain material. Unchanged, the sample needs no Generate: its Generated files are current.
+
+### Or build it by hand
+
+1. Set up Terrain Quadtree's scene (Window > Terrain > Quadtree > Getting Started) with the full demo world's manager values: Quad Tree Size 16000, Max Terrain Height 3500, K 8, Max Level 4, Recenter LOD 3, Chunk Nx N Size Medium and Buffer Sizing Factor 1.
+2. Add Quadtree Worldgen Source to the manager's GameObject and set the manager's Height Source to it; it replaces Analytic Height Source, which you can remove. Its Heights Compute can stay empty for now.
 3. With this scene open, press Generate in the Terrain Noise Editor: it also writes `TerrainHeights.compute` into the Generated folder next to the settings asset. Set the source's Heights Compute to that file. Press Generate again only after changing the settings asset or Max Terrain Height.
 4. Add the Seed Manager component to any GameObject. It picks new seeds every Play session and has no setting to fix them yet, so the demo world's seed root 104729 can only be reproduced in code.
-
-The Quadtree Bridge sample is this setup with K 2 and the Leaf Debug material, and its Generated files are current; for the full world set K to 8 and the Instanced Material to your terrain material.
 
 Window > Terrain > Worldgen > Getting Started shows these steps, copies the URLs and opens the demo scene.
 
