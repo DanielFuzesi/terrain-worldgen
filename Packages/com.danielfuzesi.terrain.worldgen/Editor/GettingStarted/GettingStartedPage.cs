@@ -360,8 +360,13 @@ namespace DanielFuzesi.Terrain.Worldgen.Editor
                 bool numbered = module.Chip != OptionalChip;
                 top.Add(MakeNumber(numbered ? (++number).ToString() : ""));
                 Label name = MakeLabel("gs-dep-name", module.Name, 13, true, Text);
-                name.style.flexGrow = 1;
                 top.Add(name);
+                // The release tag at the end of the URL, which the field is often too narrow to show.
+                int hash = module.Url.LastIndexOf('#');
+                Label tag = MakeLabel("gs-dep-tag", hash < 0 ? "" : module.Url.Substring(hash + 1), 12, false, Muted);
+                tag.style.marginLeft = 6;
+                tag.style.flexGrow = 1;
+                top.Add(tag);
                 top.Add(MakeChip(module.Chip));
                 row.Add(top);
 
@@ -370,7 +375,7 @@ namespace DanielFuzesi.Terrain.Worldgen.Editor
                 urlRow.style.alignItems = Align.Center;
                 urlRow.style.marginTop = 4;
                 urlRow.style.marginLeft = 26;
-                var field = new TextField { name = "git-url", value = module.Url, isReadOnly = true };
+                var field = new TextField { name = "git-url", value = module.Url, isReadOnly = true, tooltip = module.Url };
                 field.style.flexGrow = 1;
                 field.style.flexShrink = 1;
                 field.style.marginLeft = 0;

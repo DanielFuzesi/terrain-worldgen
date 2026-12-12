@@ -68,10 +68,10 @@ namespace DanielFuzesi.Terrain.Worldgen.Editor
                     {
                         "Import the Floating Patch sample with Open demo scene below, or create settings with Assets > Create > Terrain > Noise Settings Data.",
                         "Open a scene with a terrain that implements IWorldgenHost, such as the sample's Floating Patch or a Quadtree Worldgen Source: Generate reads its maximum height.",
-                        "Select the settings asset, open Tools > Terrain Noise Editor, edit the layers, landforms and biomes, and press Generate. It writes the shader definitions into the Generated folder next to the asset.",
+                        "Open Tools > Terrain Noise Editor, set its Settings Asset field to your settings asset, edit the layers, landforms and biomes, and press Generate. It writes the shader definitions into the Generated folder next to the asset.",
                         "Sample the terrain with the SampleTerrain kernel of the generated TerrainNoiseSampling.compute, as the sample's WorldgenPatchDemo does.",
                     },
-                    After = "With Terrain Quadtree: put Quadtree Worldgen Source on the Linear Quad Tree Manager's GameObject, set its Heights Compute to the generated TerrainHeights.compute, and add a Seed Manager to the scene.",
+                    After = "With Terrain Quadtree: press Generate again after adding it, so it also writes TerrainHeights.compute. Put Quadtree Worldgen Source on the Linear Quad Tree Manager's GameObject, set the manager's Height Source to it and its Heights Compute to the generated TerrainHeights.compute, and add a Seed Manager to the scene.",
                 },
             },
 #if DANIELFUZESI_TERRAIN_QUADTREE
