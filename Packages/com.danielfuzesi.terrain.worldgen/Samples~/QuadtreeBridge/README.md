@@ -1,24 +1,16 @@
 # Quadtree Bridge sample
 
-Endless terrain: Terrain Quadtree draws it and takes each leaf's height, normal, climate, erosion and biome weights from the worldgen height kernel through `QuadtreeWorldgenSource`. The camera flies straight over it.
+Endless terrain: Terrain Quadtree draws it and the worldgen height kernel fills each leaf through `QuadtreeWorldgenSource`.
 
 ## Requirements
 
-Terrain Quadtree, installed before this sample from its own Git URL (Unity does not resolve Git dependencies between packages):
+Terrain Quadtree, added with its own Git URL (Unity does not resolve Git dependencies between packages):
 
-    https://github.com/DanielFuzesi/terrain-quadtree.git?path=/Packages/com.danielfuzesi.terrain.quadtree#v0.2.0
+    https://github.com/DanielFuzesi/terrain-quadtree.git?path=/Packages/com.danielfuzesi.terrain.quadtree#v0.3.0
 
-With it installed, the bridge assembly `DanielFuzesi.Terrain.Worldgen.Quadtree` compiles.
+## Run
 
-## Open and run
+1. Open `QuadtreeBridge.unity` in this folder and press Play (or Window > Terrain > Worldgen > Getting Started > Open Quadtree Bridge sample). The seeds change every Play session.
+2. To change the terrain, select `NoiseSettingsData`, open Tools > Terrain Noise Editor and press Generate. It also rewrites `Generated/TerrainHeights.compute`.
 
-1. Package Manager > Terrain Worldgen > Samples > Quadtree Bridge > Import.
-2. Open `QuadtreeBridge.unity` and press Play. The seeds change every Play session (`Seed Manager`).
-
-The scene: `Quadtree Terrain` (`LinearQuadTreeManager` with `QuadtreeWorldgenSource`, whose `heightsCompute` is `Generated/TerrainHeights.compute`), `Seed Manager`, `Sun`, and `Main Camera` with `BridgeDemoFlyCamera`. The leaves use the quadtree package's debug shader (`Materials/LeafDebug.mat`); Terrain Material shades them fully.
-
-## Change the terrain
-
-Select `NoiseSettingsData`, open Tools > Terrain Noise Editor and press Generate. With Terrain Quadtree installed it also writes `Generated/TerrainHeights.compute`.
-
-The Base to Feature animation and the capture tool belong to the repository's Floating Patch demo project, which does not use the quadtree.
+`Quadtree Terrain` holds the `LinearQuadTreeManager` and the `QuadtreeWorldgenSource` (Heights Compute: `Generated/TerrainHeights.compute`); the scene also has a `Seed Manager`. The leaves use the quadtree's Leaf Debug shader; Terrain Material shades them fully.

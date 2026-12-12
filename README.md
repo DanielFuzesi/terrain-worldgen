@@ -11,17 +11,19 @@ What it does:
 
 ![An 8 km terrain patch coloured by biome, floating on a light background](docs/terrain-worldgen.png)
 
-The screenshot shows the demo scene `Assets/DemoStaged/FloatingPatchStaged.unity`. In Play mode the patch fades from its plain geology to the generated biomes and back. How to run the demo, capture square screenshots and videos, and use the package in another project: [Assets/README.md](Assets/README.md). The Floating Patch sample shows the same patch on its own and needs no other terrain package.
+The screenshot shows the demo scene `Assets/DemoStaged/FloatingPatchStaged.unity`. In Play mode the patch fades from its plain geology to the generated biomes and back. How to run the demo and use the package in another project: [Assets/README.md](Assets/README.md); the capture tool for square screenshots and videos: `Assets/TerrainStaging/STAGING.md`. The Floating Patch sample shows the same patch on its own and needs no other terrain package.
 
 ## Install
 
 In the Package Manager, choose + > Install package from git URL and enter:
 
-    https://github.com/DanielFuzesi/terrain-worldgen.git?path=/Packages/com.danielfuzesi.terrain.worldgen#v0.1.1
+    https://github.com/DanielFuzesi/terrain-worldgen.git?path=/Packages/com.danielfuzesi.terrain.worldgen#v0.2.0
+
+After install, Window > Terrain > Worldgen > Getting Started shows the setup steps.
 
 The bridge and the Quadtree Bridge sample need Terrain Quadtree. Unity does not resolve Git dependencies between packages, so add it with its own URL first:
 
-    https://github.com/DanielFuzesi/terrain-quadtree.git?path=/Packages/com.danielfuzesi.terrain.quadtree#v0.2.0
+    https://github.com/DanielFuzesi/terrain-quadtree.git?path=/Packages/com.danielfuzesi.terrain.quadtree#v0.3.0
 
 ## Requirements
 
