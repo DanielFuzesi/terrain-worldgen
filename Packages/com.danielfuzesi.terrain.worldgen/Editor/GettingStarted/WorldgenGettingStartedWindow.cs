@@ -83,7 +83,7 @@ namespace DanielFuzesi.Terrain.Worldgen.Editor
                         "With this scene open, press Generate in the Terrain Noise Editor: it also writes TerrainHeights.compute into the Generated folder next to the settings asset. Set the source's Heights Compute to that file. Press Generate again only after changing the settings asset or Max Terrain Height.",
                         "Add the Seed Manager component to any GameObject. It picks new seeds every Play session and has no setting to fix them yet, so the demo world's seed root 104729 can only be reproduced in code.",
                     },
-                    After = "The Quadtree Bridge sample is this setup with K 2 and the Leaf Debug material, its Generated files current; for the full world set K to 8 and the Instanced Material to your Terrain Material.",
+                    After = "The Quadtree Bridge sample is this setup with K 2 and the Leaf Debug material, and its Generated files are current; for the full world set K to 8 and the Instanced Material to your terrain material.",
                 },
             },
 #if DANIELFUZESI_TERRAIN_QUADTREE

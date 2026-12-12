@@ -33,7 +33,7 @@ Unity does not resolve Git dependencies between packages, so Terrain Quadtree is
 3. With this scene open, press Generate in the Terrain Noise Editor: it also writes `TerrainHeights.compute` into the Generated folder next to the settings asset. Set the source's Heights Compute to that file. Press Generate again only after changing the settings asset or Max Terrain Height.
 4. Add the Seed Manager component to any GameObject. It picks new seeds every Play session and has no setting to fix them yet, so the demo world's seed root 104729 can only be reproduced in code.
 
-The Quadtree Bridge sample is this setup with K 2 and the Leaf Debug material, its Generated files current; for the full world set K to 8 and the Instanced Material to your Terrain Material.
+The Quadtree Bridge sample is this setup with K 2 and the Leaf Debug material, and its Generated files are current; for the full world set K to 8 and the Instanced Material to your terrain material.
 
 Window > Terrain > Worldgen > Getting Started shows these steps, copies the URLs and opens the demo scene.
 
