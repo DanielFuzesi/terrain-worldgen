@@ -110,6 +110,7 @@ namespace DanielFuzesi.Terrain.Worldgen.Tests
             MethodInfo show = typeof(TerrainNoiseEditor).GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static)
                 .FirstOrDefault(m => m.GetCustomAttribute<MenuItem>()?.menuItem == "Tools/Terrain Noise Editor");
             Assert.IsNotNull(show, "Tools/Terrain Noise Editor");
+            Assert.AreEqual("SeedManager", typeof(SeedManager).Name);
         }
 
         private static bool HasDash(string text)

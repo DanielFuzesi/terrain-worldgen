@@ -17,16 +17,23 @@ Requirements: Unity 6000.3, URP 17.3, a GPU with compute shaders. It needs no ot
 
        https://github.com/DanielFuzesi/terrain-worldgen.git?path=/Packages/com.danielfuzesi.terrain.worldgen#v0.2.0
 
-2. Import the Floating Patch sample (Package Manager > Terrain Worldgen > Samples, or Open demo scene in Window > Terrain > Worldgen > Getting Started), or create settings with Assets > Create > Terrain > Noise Settings Data.
-3. Open a scene with a terrain that implements `IWorldgenHost`, such as the sample's Floating Patch or a Quadtree Worldgen Source: Generate reads its maximum height.
+2. Import the Floating Patch sample (Package Manager > Terrain Worldgen > Samples, or Open demo scene in Window > Terrain > Worldgen > Getting Started), or create settings with Assets > Create > Terrain > Noise Settings Data. The demo world comes from the NoiseSettingsData of the Floating Patch and Quadtree Bridge samples (the same settings).
+3. Open a scene with a terrain that Generate can read its maximum height from: the sample's Floating Patch, or a Linear Quad Tree Manager with a Quadtree Worldgen Source (below). Generate clamps the layer heights to that maximum.
 4. Open Tools > Terrain Noise Editor, set its Settings Asset field to your settings asset, edit the layers, landforms and biomes, and press Generate. It writes the shader definitions into the `Generated` folder next to the asset.
 5. Sample the terrain with the `SampleTerrain` kernel of the generated `TerrainNoiseSampling.compute`, as the sample's `WorldgenPatchDemo` does.
 
-With Terrain Quadtree (optional), add it with its own URL too (Unity does not resolve Git dependencies between packages):
+## With Terrain Quadtree (optional)
+
+Unity does not resolve Git dependencies between packages, so Terrain Quadtree is added with its own URL:
 
     https://github.com/DanielFuzesi/terrain-quadtree.git?path=/Packages/com.danielfuzesi.terrain.quadtree#v0.3.0
 
-Then press Generate again, so it also writes `TerrainHeights.compute`. Put Quadtree Worldgen Source on the Linear Quad Tree Manager's GameObject, set the manager's Height Source to it and its Heights Compute to the generated `TerrainHeights.compute`, and add a Seed Manager to the scene. The Quadtree Bridge sample is a working setup.
+1. Add Terrain Quadtree with its Git URL above and set up its scene (Window > Terrain > Quadtree > Getting Started). For the full demo world set the Linear Quad Tree Manager to Quad Tree Size 16000, Max Terrain Height 3500, K 8, Max Level 4, Recenter LOD 3, Chunk Nx N Size Medium and Buffer Sizing Factor 1. The Quadtree Bridge sample uses K 2, which gives coarser leaves.
+2. Add Quadtree Worldgen Source to the manager's GameObject and set the manager's Height Source to it. Its Heights Compute can stay empty for now.
+3. With this scene open, press Generate in the Terrain Noise Editor: it also writes `TerrainHeights.compute` next to the settings asset. Set the source's Heights Compute to that file.
+4. Add the Seed Manager component to any GameObject. It picks new seeds every Play session.
+
+The Quadtree Bridge sample is this setup, ready to play.
 
 Window > Terrain > Worldgen > Getting Started shows these steps, copies the URLs and opens the demo scene.
 
