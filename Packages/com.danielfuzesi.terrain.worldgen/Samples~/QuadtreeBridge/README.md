@@ -11,6 +11,6 @@ Terrain Quadtree, added with its own Git URL (Unity does not resolve Git depende
 ## Run
 
 1. Open `QuadtreeBridge.unity` in this folder and press Play (or Window > Terrain > Worldgen > Getting Started > Open Quadtree Bridge sample). The seeds change every Play session.
-2. To change the terrain, select `NoiseSettingsData`, open Tools > Terrain Noise Editor and press Generate. It also rewrites `Generated/TerrainHeights.compute`.
+2. To change the terrain, open Tools > Terrain Noise Editor, set its Settings Asset field to this sample's `NoiseSettingsData` and press Generate. It also rewrites `Generated/TerrainHeights.compute`.
 
 `Quadtree Terrain` holds the `LinearQuadTreeManager` and the `QuadtreeWorldgenSource` (Heights Compute: `Generated/TerrainHeights.compute`); the scene also has a `Seed Manager`. The leaves use the quadtree's Leaf Debug shader; Terrain Material shades them fully.

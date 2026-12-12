@@ -11,7 +11,7 @@ While it plays, Feature Blend on `Floating Patch` fades from the plain geology (
 
 ## Change the terrain
 
-Select `NoiseSettingsData`, open Tools > Terrain Noise Editor, edit and press Generate. It rewrites `Generated/` and the patch regenerates.
+Open Tools > Terrain Noise Editor, set its Settings Asset field to this sample's `NoiseSettingsData`, edit and press Generate. It rewrites `Generated/` and the patch regenerates.
 
 ## Use it in your project
 
