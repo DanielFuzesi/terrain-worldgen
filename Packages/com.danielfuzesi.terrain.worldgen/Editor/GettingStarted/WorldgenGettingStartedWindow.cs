@@ -80,7 +80,7 @@ namespace DanielFuzesi.Terrain.Worldgen.Editor
                     {
                         "Add Terrain Quadtree with its Git URL above and set up its scene (Window > Terrain > Quadtree > Getting Started). For the full demo world set the Linear Quad Tree Manager to Quad Tree Size 16000, Max Terrain Height 3500, K 8, Max Level 4, Recenter LOD 3, Chunk Nx N Size Medium and Buffer Sizing Factor 1. The Quadtree Bridge sample uses K 2, which gives coarser leaves.",
                         "Add Quadtree Worldgen Source to the manager's GameObject and set the manager's Height Source to it. Its Heights Compute can stay empty for now.",
-                        "With this scene open, press Generate in the Terrain Noise Editor: it also writes TerrainHeights.compute next to the settings asset. Set the source's Heights Compute to that file.",
+                        "With this scene open, press Generate in the Terrain Noise Editor: it also writes TerrainHeights.compute into the Generated folder next to the settings asset. Set the source's Heights Compute to that file.",
                         "Add the Seed Manager component to any GameObject. It picks new seeds every Play session.",
                     },
                     After = "The Quadtree Bridge sample is this setup, ready to play.",
